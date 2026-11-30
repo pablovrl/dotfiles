@@ -77,12 +77,14 @@ These settings require Omarchy and Hyprland's Lua configuration:
   centered at 60% of the monitor's width and height, without resizing other apps.
 - `omarchy/hypr/keyboard.lua`: US International keyboard layout (`us`, variant
   `intl`), with dead keys for accents.
+- `omarchy/hypr/appearance.lua`: opaque windows and small inner/outer gaps (5),
+  keeping window borders.
 
 Install from this repository's root (backs up existing files):
 
 ```sh
 mkdir -p ~/.config/foot ~/.config/hypr
-for file in foot/foot.ini hypr/floating-terminals.lua hypr/keyboard.lua; do
+for file in foot/foot.ini hypr/floating-terminals.lua hypr/keyboard.lua hypr/appearance.lua; do
     target="$HOME/.config/$file"
     if [ -e "$target" ] || [ -L "$target" ]; then
         mv "$target" "$target.backup-$(date +%Y%m%d%H%M%S)"
@@ -97,6 +99,7 @@ that handler with this line instead of loading it twice:
 
 ```lua
 require("hypr.floating-terminals")
+require("hypr.appearance")
 ```
 
 Add this line to `~/.config/hypr/input.lua` to apply the keyboard layout:

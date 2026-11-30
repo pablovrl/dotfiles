@@ -1,4 +1,5 @@
-{
+{ 
+    "workbench.colorTheme": "Omarchy",
     "editor.fontSize": 18,
     "editor.minimap.enabled": false,
     "vim.handleKeys": {
@@ -11,5 +12,6 @@
         "<C-s>": false,
         "<C-p>": false,
         "<C-w>": false
-    }
+    },
+    "workbench.startupEditor": "none"
 }
